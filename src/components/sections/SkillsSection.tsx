@@ -1,17 +1,17 @@
 import { motion } from 'framer-motion';
 import {
+  Blocks,
   Cloud,
   Code2,
   Database,
-  Blocks,
   Server,
   Smartphone,
   type LucideIcon,
 } from 'lucide-react';
 import { skills } from '../../data/skills';
-import { fadeUp, stagger, staggerFast } from '../../lib/motion';
+import { fadeUp, stagger } from '../../lib/motion';
+import { BrandIcon } from '../ui/BrandIcon';
 import { SectionHeading } from '../ui/SectionHeading';
-import { TechPill } from '../ui/TechPill';
 
 const groupIcons: Record<string, LucideIcon> = {
   frontend: Code2,
@@ -24,10 +24,11 @@ const groupIcons: Record<string, LucideIcon> = {
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="section-pad relative py-20 md:py-28">
+    <section id="skills" className="section-pad relative border-b border-line py-20 md:py-28">
       <div className="container-shell">
         <SectionHeading
-          eyebrow="Technical skills"
+          index="04"
+          eyebrow="Technical Index"
           title="A practical stack for web, mobile, and product infrastructure."
           description="Organized from the software development CV — the tools I use to design, build, and operate applications."
         />
@@ -36,53 +37,44 @@ export function SkillsSection() {
           variants={stagger}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+          viewport={{ once: true, amount: 0.15 }}
+          className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 xl:grid-cols-3"
         >
-          {skills.map((group) => {
+          {skills.map((group, index) => {
             const Icon = groupIcons[group.id] ?? Code2;
 
             return (
               <motion.article
                 key={group.id}
                 variants={fadeUp}
-                className="group relative overflow-hidden rounded-[1.5rem] border border-line bg-surface/70 p-5 transition hover:border-white/15"
+                className="group flex flex-col justify-between bg-surface p-6 transition-colors hover:bg-bg/50 sm:p-7"
               >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full opacity-40 blur-2xl transition group-hover:opacity-70"
-                  style={{ background: group.accent }}
-                />
-                <div className="relative">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5">
-                      <span
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-bg/50"
-                        style={{ color: group.accent }}
-                      >
-                        <Icon size={18} strokeWidth={1.75} />
+                <div>
+                  <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-bg text-cobalt">
+                        <Icon size={17} strokeWidth={1.75} />
                       </span>
-                      <h3 className="text-lg font-semibold text-text">{group.label}</h3>
+                      <h3 className="text-lg font-semibold tracking-tight text-ink">
+                        {group.label}
+                      </h3>
                     </div>
-                    <span
-                      className="font-mono text-[0.65rem] uppercase tracking-[0.16em]"
-                      style={{ color: group.accent }}
-                    >
-                      {String(group.items.length).padStart(2, '0')}
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">
+                      0{index + 1} · {String(group.items.length).padStart(2, '0')}
                     </span>
                   </div>
 
-                  <motion.ul variants={staggerFast} className="mt-4 flex flex-wrap gap-2">
+                  <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5">
                     {group.items.map((item) => (
-                      <motion.li key={item} variants={fadeUp}>
-                        <TechPill
-                          name={item}
-                          size={16}
-                          className="gap-2 border-line bg-bg/50 px-3.5 py-2 text-[0.78rem] transition hover:border-white/20 hover:text-text"
-                        />
-                      </motion.li>
+                      <li
+                        key={item}
+                        className="flex items-center gap-2 text-sm text-ink/85"
+                      >
+                        <BrandIcon name={item} size={15} />
+                        <span className="truncate">{item}</span>
+                      </li>
                     ))}
-                  </motion.ul>
+                  </ul>
                 </div>
               </motion.article>
             );

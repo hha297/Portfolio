@@ -10,77 +10,72 @@ export function ExperienceTimeline() {
       variants={stagger}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
-      className="relative mt-12 space-y-6"
+      viewport={{ once: true, amount: 0.12 }}
+      className="mt-14 divide-y divide-line border-t border-b border-line"
     >
-      {experience.map((item, index) => {
-        const isLast = index === experience.length - 1;
-
-        return (
-          <motion.li key={item.id} variants={fadeUp} className="relative flex gap-4 md:gap-5">
-            <div className="relative flex w-12 shrink-0 flex-col items-center">
-              {!isLast ? (
-                <div
-                  aria-hidden
-                  className="absolute top-12 bottom-[-1.5rem] w-px bg-line"
+      {experience.map((item, index) => (
+        <motion.li
+          key={item.id}
+          variants={fadeUp}
+          className="grid gap-6 py-8 transition-colors hover:bg-surface/60 md:grid-cols-[18rem_1fr] md:gap-10 md:px-4 md:py-10"
+        >
+          {/* Left editorial metadata rail — vertically centered with logo */}
+          <div className="flex items-center gap-4 self-start">
+            <div
+              className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-surface"
+              aria-hidden
+            >
+              {item.logo ? (
+                <img
+                  src={item.logo}
+                  alt=""
+                  className={cn(
+                    'h-full w-full',
+                    item.logoFit === 'contain' ? 'object-contain bg-white p-1' : 'object-cover',
+                  )}
+                  width={48}
+                  height={48}
+                  loading="lazy"
                 />
-              ) : null}
-
-              <div
-                className="relative z-10 flex h-12 w-12 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-elevated"
-                aria-hidden
-              >
-                {item.logo ? (
-                  <img
-                    src={item.logo}
-                    alt=""
-                    className={cn(
-                      'h-full w-full',
-                      item.logoFit === 'contain' ? 'object-contain bg-white p-0.5' : 'object-cover',
-                    )}
-                    width={48}
-                    height={48}
-                    loading="lazy"
-                  />
-                ) : (
-                  <span className="font-mono text-xs font-semibold text-muted">{item.monogram}</span>
-                )}
-              </div>
+              ) : (
+                <span className="font-mono text-xs font-semibold text-muted">{item.monogram}</span>
+              )}
             </div>
 
-            <article className="min-w-0 flex-1 overflow-hidden rounded-[1.6rem] border border-line bg-surface/70 transition hover:border-white/15 hover:bg-elevated/50">
-              <div className="border-b border-line/80 p-5 sm:p-6">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h3 className="text-xl font-semibold text-text sm:text-2xl">{item.role}</h3>
-                    <p className="mt-1 text-sm text-muted">
-                      {item.company} · {item.location}
-                    </p>
-                  </div>
-                  <p className="rounded-full border border-line bg-bg/50 px-3 py-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-cyan">
-                    {item.period}
-                  </p>
-                </div>
+            <div className="min-w-0">
+              <p className="text-base font-semibold leading-snug text-ink">{item.company}</p>
+              <p className="mt-0.5 font-mono text-xs text-muted">{item.location}</p>
+            </div>
+          </div>
 
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {item.stack.map((tech) => (
-                    <TechPill key={tech} name={tech} />
-                  ))}
-                </div>
-              </div>
+          {/* Right role, period & impact */}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                {item.role}
+              </h3>
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
+                0{index + 1} · {item.period}
+              </p>
+            </div>
 
-              <ul className="space-y-3 p-5 sm:p-6">
-                {item.highlights.map((highlight) => (
-                <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-muted">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan" />
+            <ul className="mt-4 space-y-2.5">
+              {item.highlights.map((highlight) => (
+                <li key={highlight} className="flex gap-3 text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden />
                   <span>{highlight}</span>
                 </li>
-                ))}
-              </ul>
-            </article>
-          </motion.li>
-        );
-      })}
+              ))}
+            </ul>
+
+            <div className="mt-5 flex flex-wrap gap-2">
+              {item.stack.map((tech) => (
+                <TechPill key={tech} name={tech} />
+              ))}
+            </div>
+          </div>
+        </motion.li>
+      ))}
     </motion.ol>
   );
 }

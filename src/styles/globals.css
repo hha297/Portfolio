@@ -1,17 +1,45 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-bg: #0b0d14;
-  --color-surface: #131722;
-  --color-elevated: #1b2030;
-  --color-line: #2a3144;
-  --color-text: #f5f5f7;
-  --color-muted: #a1a8b8;
-  --color-violet: #9b7bff;
-  --color-cyan: #007bf3;
-  --color-lime: #00d95f;
+  /* Spatial Editorial Palette */
+  --color-bg: #f1efe8;
+  --color-surface: #ffffff;
+  --color-surface-tint: #e8e5dc;
+  --color-elevated: #e5e2d8;
+  --color-ink: #191b1a;
+  --color-text: #191b1a;
+  --color-muted: #5e6058;
+  --color-secondary: #777870;
+  --color-accent: #c7f36b;
+  --color-cobalt: #5658d8;
+  --color-line: #d9d7ce;
+
+  /* Compatibility aliases for subtle component transitions */
+  --color-lime: #c7f36b;
+  --color-cyan: #5658d8;
+  --color-violet: #5658d8;
+
+  /* Typography */
   --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #101110;
+  --color-surface: #181a18;
+  --color-surface-tint: #202320;
+  --color-elevated: #262926;
+  --color-ink: #f1efe8;
+  --color-text: #f1efe8;
+  --color-muted: #a3a59d;
+  --color-secondary: #84867e;
+  --color-accent: #c7f36b;
+  --color-cobalt: #7b7eff;
+  --color-line: #2a2d29;
+  --color-lime: #c7f36b;
+  --color-cyan: #7b7eff;
+  --color-violet: #7b7eff;
 }
 
 @layer base {
@@ -23,6 +51,8 @@
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-bg);
+    color: var(--color-text);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -52,8 +82,8 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-cyan) 40%, transparent);
-    color: white;
+    background: var(--color-accent);
+    color: var(--color-ink);
   }
 
   a {
@@ -71,7 +101,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-cobalt);
     outline-offset: 3px;
   }
 }
@@ -85,22 +115,20 @@
     font-family: var(--font-mono);
   }
 
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
   .text-balance {
     text-wrap: balance;
   }
 
-  .grid-bg {
+  .editorial-grid {
     background-image:
-      linear-gradient(to right, rgba(0, 123, 243, 0.07) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 217, 95, 0.04) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
-  }
-
-  .glass {
-    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
-    border: 1px solid color-mix(in srgb, white 8%, transparent);
-    backdrop-filter: blur(16px);
+      linear-gradient(to right, rgba(25, 27, 26, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(25, 27, 26, 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse at 70% 35%, black 15%, transparent 72%);
   }
 
   .section-pad {
@@ -139,7 +167,7 @@
 @keyframes fadePanel {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -152,9 +180,9 @@
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  background: var(--color-text);
-  border: 2px solid var(--color-bg);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-line) 80%, transparent);
+  background: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
   cursor: pointer;
 }
 
@@ -162,13 +190,13 @@
   width: 12px;
   height: 12px;
   border-radius: 999px;
-  background: var(--color-text);
-  border: 2px solid var(--color-bg);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-line) 80%, transparent);
+  background: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
   cursor: pointer;
 }
 
 .track-seek:focus-visible {
-  outline: 2px solid var(--color-cyan);
+  outline: 2px solid var(--color-cobalt);
   outline-offset: 3px;
 }

@@ -7,36 +7,39 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section-pad border-t border-line/70 py-10">
-      <div className="container-shell flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-        <div>
+    <footer className="section-pad border-t border-line py-10">
+      <div className="container-shell flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex items-center gap-4">
           <a href="#hero" aria-label={profile.wordmark} className="inline-flex items-center">
             <img
               src={profile.logo}
               alt=""
-              className="h-10 w-auto object-contain sm:h-11"
-              width={44}
-              height={44}
+              className="h-9 w-auto object-contain sm:h-10"
+              width={40}
+              height={40}
             />
           </a>
-          <p className="mt-2 text-sm text-muted">
-            © {year} {profile.fullName}
-          </p>
+          <div>
+            <p className="text-sm font-medium text-ink">{profile.fullName}</p>
+            <p className="font-mono text-[0.68rem] text-muted">
+              © {year} · {profile.location}
+            </p>
+          </div>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 sm:gap-x-5">
+        <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
           {navigation.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted transition hover:text-text"
+              className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted transition hover:text-ink"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
           {socials.map((item) => (
             <a
               key={item.id}
@@ -44,10 +47,10 @@ export function Footer() {
               target={item.id === 'email' ? undefined : '_blank'}
               rel={item.id === 'email' ? undefined : 'noreferrer'}
               aria-label={item.label}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-2.5 py-2 text-muted transition hover:border-cyan/40 hover:text-cyan sm:px-3"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-muted transition hover:border-ink hover:text-ink"
             >
-              <SocialIcon id={item.id} size={15} />
-              <span className="hidden font-mono text-[0.68rem] uppercase tracking-[0.12em] sm:inline">
+              <SocialIcon id={item.id} size={14} />
+              <span className="hidden font-mono text-[0.66rem] uppercase tracking-[0.12em] sm:inline">
                 {item.label}
               </span>
             </a>

@@ -1,35 +1,78 @@
-import { AmbientBackground } from './components/animations/AmbientBackground';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
-import { Navbar } from './components/navigation/Navbar';
-import { AboutSection } from './components/sections/AboutSection';
-import { ContactSection } from './components/sections/ContactSection';
-import { EducationSection } from './components/sections/EducationSection';
-import { ExperienceSection } from './components/sections/ExperienceSection';
-import { HeroSection } from './components/sections/HeroSection';
-import { ProjectsSection } from './components/sections/ProjectsSection';
-import { SkillsSection } from './components/sections/SkillsSection';
+import { MinimalView } from './components/spatial/MinimalView';
+import { SpatialNav, type ViewMode } from './components/spatial/SpatialNav';
+import { SpatialView } from './components/spatial/SpatialView';
+import { useActiveSection } from './hooks/useActiveSection';
+
+const SpatialStage3D = lazy(() =>
+  import('./components/spatial/SpatialStage3D').then((m) => ({ default: m.SpatialStage3D })),
+);
+
+function getInitialTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light';
+  const saved = window.localStorage.getItem('portfolio-theme');
+  if (saved === 'dark' || saved === 'light') return saved;
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 export default function App() {
+  const [mode, setMode] = useState<ViewMode>('spatial');
+  const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const activeChapter = useActiveSection();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem('portfolio-theme', theme);
+  }, [theme]);
+
+  const handleModeChange = useCallback((next: ViewMode) => {
+    setMode(next);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleThemeToggle = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
   return (
-    <div className="relative min-h-screen overflow-x-hidden">
+    <div className="relative min-h-screen overflow-x-hidden bg-bg text-ink transition-colors duration-300">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-cyan focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#191B1A]"
       >
         Skip to content
       </a>
-      <AmbientBackground />
-      <Navbar />
+
+      <Suspense fallback={<div aria-hidden className="fixed inset-0 z-0 bg-bg editorial-grid" />}>
+        <SpatialStage3D
+          scrollProgress={scrollProgress}
+          theme={theme}
+          paused={mode !== 'spatial'}
+        />
+      </Suspense>
+
+      <SpatialNav
+        mode={mode}
+        onModeChange={handleModeChange}
+        theme={theme}
+        onThemeToggle={handleThemeToggle}
+        activeChapter={activeChapter}
+        scrollProgress={scrollProgress}
+      />
+
       <main id="main">
-        <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <EducationSection />
-        <ContactSection />
+        {mode === 'spatial' ? (
+          <SpatialView onScrollProgress={setScrollProgress} />
+        ) : (
+          <MinimalView />
+        )}
       </main>
-      <Footer />
+
+      <div className="relative z-10 bg-bg">
+        <Footer />
+      </div>
     </div>
   );
 }

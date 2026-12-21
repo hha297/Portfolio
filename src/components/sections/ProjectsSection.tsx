@@ -6,12 +6,13 @@ import { SectionHeading } from '../ui/SectionHeading';
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="section-pad relative py-20 md:py-28">
+    <section id="projects" className="section-pad relative border-b border-line py-20 md:py-28">
       <div className="container-shell">
         <SectionHeading
-          eyebrow="Case studies"
+          index="03"
+          eyebrow="Selected Work"
           title="Products I shipped end to end — architecture, interface, and iteration."
-          description="Notoria and Trackwise. Two live systems covering product direction, full-stack delivery, and the details that make software feel finished."
+          description="Notoria, Trackwise, and The Hidden Gems. Three live systems covering product direction, full-stack delivery, and the details that make software feel finished."
         />
 
         <motion.div

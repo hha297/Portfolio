@@ -12,10 +12,11 @@ export type FeaturedProject = {
   description: string;
   accent: string;
   accentSoft: string;
-  logo: string;
+  logo?: string;
   website?: ProjectLink;
   source?: ProjectLink;
   linkedin?: ProjectLink;
+  facebook?: ProjectLink;
   stack: string[];
   features: string[];
   screenshots: { src: string; alt: string; label: string }[];
@@ -110,6 +111,14 @@ export const projects: FeaturedProject[] = [
       href: "https://www.trackwise.one/",
     },
     source: { label: "Source", href: "https://github.com/hha297/Trackwise" },
+    linkedin: {
+      label: "Follow on LinkedIn",
+      href: "https://www.linkedin.com/company/trackwise-one/",
+    },
+    facebook: {
+      label: "Follow on Facebook",
+      href: "https://www.facebook.com/profile.php?id=61597397750684",
+    },
     stack: [
       "Expo",
       "React Native",
@@ -161,6 +170,78 @@ export const projects: FeaturedProject[] = [
         src: "/projects/trackwise/progres.jpg",
         alt: "Trackwise progress trends visual",
         label: "Progress",
+      },
+    ],
+  },
+  {
+    id: "thehiddengems",
+    number: "03",
+    name: "The Hidden Gems",
+    category: "Full-stack Developer / Web & Mobile",
+    tagline:
+      "An open-community location-discovery platform across web and mobile.",
+    description:
+      "The Hidden Gems is an open-community location-discovery platform supporting public spot submissions, interactive map search, saved spots, and social feeds — backed by a shared codebase across web and mobile.",
+    accent: "#5658D8",
+    accentSoft: "rgba(86, 88, 216, 0.14)",
+    logo: "/logos/thehiddengems.png",
+    website: {
+      label: "Visit thehiddengems.net",
+      href: "https://thehiddengems.net/",
+    },
+    source: {
+      label: "Source",
+      href: "https://github.com/hha297/TheHiddenGems",
+    },
+    stack: [
+      "Next.js",
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "PostGIS",
+      "Mapbox GL",
+      "Cloudinary",
+    ],
+    features: [
+      "Built an open-community location-discovery platform across web (Next.js) and mobile (Expo / React Native) with a shared codebase, unified domain types, and validation schemas",
+      "Implemented interactive Mapbox GL map search and geospatial radius queries backed by PostgreSQL and PostGIS",
+      "Shipped public spot submission flows, community feeds, saved spots, and place reviews",
+      "Engineered signed media upload pipelines with Cloudinary for user-submitted place photography",
+      "Enforced Supabase row-level access control and real-time notifications across user and community interactions",
+      "Added content moderation workflows to review submissions and protect user-generated data",
+    ],
+    screenshots: [
+      {
+        src: "/projects/thehiddengems/location-discovery.png",
+        alt: "The Hidden Gems location discovery overview",
+        label: "Discovery",
+      },
+      {
+        src: "/projects/thehiddengems/map.png",
+        alt: "The Hidden Gems interactive map search",
+        label: "Map",
+      },
+      {
+        src: "/projects/thehiddengems/list.png",
+        alt: "The Hidden Gems community feed and spot list",
+        label: "Feed",
+      },
+      {
+        src: "/projects/thehiddengems/add-place.png",
+        alt: "The Hidden Gems public spot submission flow",
+        label: "Add spot",
+      },
+      {
+        src: "/projects/thehiddengems/place-review.png",
+        alt: "The Hidden Gems place details and reviews",
+        label: "Review",
+      },
+      {
+        src: "/projects/thehiddengems/sign-in.png",
+        alt: "The Hidden Gems authentication screen",
+        label: "Sign in",
       },
     ],
   },
