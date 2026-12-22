@@ -40,7 +40,7 @@ export function SkillsSection() {
           viewport={{ once: true, amount: 0.15 }}
           className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 xl:grid-cols-3"
         >
-          {skills.map((group, index) => {
+          {skills.map((group) => {
             const Icon = groupIcons[group.id] ?? Code2;
 
             return (
@@ -59,9 +59,6 @@ export function SkillsSection() {
                         {group.label}
                       </h3>
                     </div>
-                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-secondary">
-                      0{index + 1} · {String(group.items.length).padStart(2, '0')}
-                    </span>
                   </div>
 
                   <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-2.5">

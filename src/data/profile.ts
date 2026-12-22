@@ -9,7 +9,7 @@ export const profile = {
   location: "Helsinki, Finland",
   email: "ha.dh290702@gmail.com",
   phone: "+358 466 522 707",
-  website: "https://www.danghoangha.com/",
+  website: "https://danghoangha.com/",
   avatar: "/images/danghoangha.jpg",
   resume: "/Ha Dang - Resume.pdf",
   resumeLabel: "Download resume",

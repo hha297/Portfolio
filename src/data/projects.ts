@@ -55,13 +55,10 @@ export const projects: FeaturedProject[] = [
       "AssemblyAI",
     ],
     features: [
-      "Built language-specific workspaces with vocabulary entries covering meanings, examples, tags, and primary/secondary senses",
-      "Shipped spaced-repetition flashcards plus quiz modes (multiple choice, fill-in blanks, match pairs, type-the-answer) generated from the learner’s own material",
-      "Added writing practice and worksheets with AI vocabulary assistance, writing feedback, and an activity-based Learning Coach",
-      "Delivered audio/video transcription and AI-generated listening exercises with AssemblyAI and OpenAI",
-      "Implemented realtime speaking practice using Stream Video and OpenAI Realtime",
-      "Built CSV / PDF / DOCX import-export with parsing, field mapping, and AI-assisted extraction, plus validated JSON backup and restore",
-      "Established Stripe billing for Pro and Premium with verified webhooks, subscription access controls, and AI usage quotas",
+      "Built and shipped a multi-language learning SaaS end-to-end for ~50 early users, unifying language-specific vocabulary workspaces, spaced-repetition flashcards, and 4 interactive quiz modes",
+      "Implemented idempotent Stripe webhook handling, subscription tier gating (Free, Pro, Premium), and per-tier AI usage quotas to prevent billing drift",
+      "Automated audio/video transcription, AI writing feedback, and real-time voice practice pipelines using OpenAI, AssemblyAI, and Stream Video",
+      "Delivered zero-lock-in data portability via multi-format import/export (CSV, PDF, DOCX) with AI-assisted extraction and schema-validated JSON backup/restore",
     ],
     screenshots: [
       {
@@ -111,7 +108,7 @@ export const projects: FeaturedProject[] = [
     logo: "/logos/trackwise.png",
     website: {
       label: "Visit trackwise.one",
-      href: "https://www.trackwise.one/",
+      href: "https://trackwise.one/",
     },
     source: { label: "Source", href: "https://github.com/hha297/Trackwise" },
     linkedin: {
@@ -135,13 +132,10 @@ export const projects: FeaturedProject[] = [
       "Next.js",
     ],
     features: [
-      "Built a daily food diary with search, recent foods, custom entries, meal logging, and live calorie/macro progress against personal targets",
-      "Integrated camera barcode scanning with Open Food Facts lookup so products can be confirmed by serving size, meal, and date",
-      "Designed workout flows with an exercise library, templates, active sessions, set tracking, and estimated calorie burn",
-      "Shipped guided goal setup for lose / maintain / gain with editable daily calorie and macronutrient targets",
-      "Added progress dashboards for 7 / 30 / 90-day nutrition, training, and body-measurement trends",
-      "Implemented account tooling with JSON export/import, multi-language support, and secure account deletion via Edge Functions",
-      "Structured the product as an Expo mobile app with Supabase Auth/Postgres/RLS plus companion admin and marketing web packages",
+      "Shipped a cross-platform Android fitness app to Google Play combining daily meal/calorie/macro logging, workout templates, and 7/30/90-day progress dashboards",
+      "Integrated camera barcode scanning via Open Food Facts and native Android home-screen widgets backed by local query caching and offline state persistence",
+      "Enforced user data isolation and operational compliance through Supabase Row-Level Security (RLS) policies, self-service account deletion via Edge Functions, and companion Next.js admin dashboards",
+      "Designed guided goal setup (lose / maintain / gain) with editable daily calorie and macronutrient targets plus JSON export/import",
     ],
     screenshots: [
       {
@@ -214,12 +208,9 @@ export const projects: FeaturedProject[] = [
       "Cloudinary",
     ],
     features: [
-      "Built an open-community location-discovery platform across web (Next.js) and mobile (Expo / React Native) with a shared codebase, unified domain types, and validation schemas",
-      "Implemented interactive Mapbox GL map search and geospatial radius queries backed by PostgreSQL and PostGIS",
-      "Shipped public spot submission flows, community feeds, saved spots, and place reviews",
-      "Engineered signed media upload pipelines with Cloudinary for user-submitted place photography",
-      "Enforced Supabase row-level access control and real-time notifications across user and community interactions",
-      "Added content moderation workflows to review submissions and protect user-generated data",
+      "Built an open-community location-discovery platform across web and mobile supporting public spot submissions, interactive map search, saved spots, and social feeds",
+      "Architected a shared codebase across web (Next.js) and mobile (Expo / React Native) with unified domain types, validation schemas, and geospatial radius queries over PostgreSQL/PostGIS and Mapbox GL",
+      "Implemented signed Cloudinary media upload pipelines, Supabase row-level access control, real-time notifications, and content moderation workflows to secure user-generated data",
     ],
     screenshots: [
       {

@@ -17,12 +17,6 @@ export const socials = [
     href: 'https://github.com/hha297',
     handle: '@hha297',
   },
-  {
-    id: 'website',
-    label: 'Website',
-    href: 'https://www.danghoangha.com/',
-    handle: 'danghoangha.com',
-  },
 ] as const;
 
 export type Social = (typeof socials)[number];

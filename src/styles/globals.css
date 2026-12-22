@@ -206,3 +206,34 @@
   outline: 2px solid var(--color-cobalt);
   outline-offset: 3px;
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.room-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.room-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.room-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.room-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+.room-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}

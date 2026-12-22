@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 import { education, languages } from '../../data/education';
 import { experience } from '../../data/experience';
@@ -9,7 +9,7 @@ import { socials } from '../../data/socials';
 
 export function MinimalView() {
   const [expandedProjects, setExpandedProjects] = useState<Record<string, boolean>>({});
-  const externalSocials = socials.filter((s) => s.id !== 'email' && s.id !== 'website');
+  const externalSocials = socials.filter((s) => s.id !== 'email');
 
   return (
     <div className="relative z-10 bg-bg pt-10 pb-24 md:pt-14 lg:pb-20">
@@ -176,9 +176,8 @@ export function MinimalView() {
             <div className="divide-y divide-line">
               {projects.map((project) => {
                 const isExpanded = Boolean(expandedProjects[project.id]);
-                const visibleFeatures = isExpanded
-                  ? project.features
-                  : project.features.slice(0, 3);
+                const baseFeatures = project.features.slice(0, 3);
+                const extraFeatures = project.features.slice(3);
 
                 return (
                   <article
@@ -227,31 +226,57 @@ export function MinimalView() {
                       <p className="font-serif text-xl italic leading-snug text-ink">
                         {project.tagline}
                       </p>
-                      {project.highlight ? (
-                        <p className="font-mono text-xs text-cobalt">{project.highlight}</p>
-                      ) : null}
                       <p className="text-sm leading-relaxed text-muted">{project.description}</p>
 
-                      <ul className="space-y-1.5 text-sm leading-relaxed text-muted">
-                        {visibleFeatures.map((f) => (
-                          <li key={f}>— {f}</li>
-                        ))}
-                      </ul>
+                      <div>
+                        <ul className="space-y-1.5 text-sm leading-relaxed text-muted">
+                          {baseFeatures.map((f) => (
+                            <li key={f}>— {f}</li>
+                          ))}
+                        </ul>
 
-                      {project.features.length > 3 ? (
+                        {extraFeatures.length > 0 ? (
+                          <div
+                            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                              isExpanded
+                                ? 'grid-rows-[1fr] opacity-100'
+                                : 'grid-rows-[0fr] opacity-0'
+                            }`}
+                          >
+                            <div className="overflow-hidden">
+                              <ul className="mt-1.5 space-y-1.5 text-sm leading-relaxed text-muted">
+                                {extraFeatures.map((f) => (
+                                  <li key={f}>— {f}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+
+                      {extraFeatures.length > 0 ? (
                         <button
                           type="button"
+                          aria-expanded={isExpanded}
                           onClick={() =>
                             setExpandedProjects((prev) => ({
                               ...prev,
                               [project.id]: !prev[project.id],
                             }))
                           }
-                          className="cursor-pointer font-mono text-[0.68rem] uppercase tracking-[0.14em] text-cobalt transition hover:underline"
+                          className="group inline-flex cursor-pointer items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-cobalt transition-colors hover:text-ink"
                         >
-                          {isExpanded
-                            ? 'Show fewer details'
-                            : `Show all ${project.features.length} details`}
+                          <span>
+                            {isExpanded
+                              ? 'Show fewer details'
+                              : `Show all ${project.features.length} details`}
+                          </span>
+                          <ChevronDown
+                            size={14}
+                            className={`transition-transform duration-200 ${
+                              isExpanded ? 'rotate-180' : 'rotate-0'
+                            }`}
+                          />
                         </button>
                       ) : null}
 

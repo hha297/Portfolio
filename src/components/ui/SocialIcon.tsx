@@ -1,4 +1,4 @@
-import { Globe, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import type { Social } from '../../data/socials';
 
 type SocialIconProps = {
@@ -10,10 +10,6 @@ type SocialIconProps = {
 export function SocialIcon({ id, size = 16, className }: SocialIconProps) {
   if (id === 'email') {
     return <Mail size={size} className={className} aria-hidden />;
-  }
-
-  if (id === 'website') {
-    return <Globe size={size} className={className} aria-hidden />;
   }
 
   if (id === 'github') {
