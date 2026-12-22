@@ -103,7 +103,7 @@ export function SpatialNav({
             <span
               aria-hidden
               className={cn(
-                'pointer-events-none absolute inset-x-1 top-1 h-[calc(50%-0.25rem)] rounded-full bg-accent shadow-[0_4px_16px_rgba(199,243,107,0.4)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                'pointer-events-none absolute inset-x-1 top-1 h-[calc((100%-0.5rem)/2)] rounded-full bg-accent shadow-[0_4px_16px_rgba(199,243,107,0.4)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
                 mode === 'minimal' ? 'translate-y-full' : 'translate-y-0',
               )}
             />
@@ -119,7 +119,7 @@ export function SpatialNav({
             >
               <Layers size={15} />
               <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-full border border-line bg-bg/95 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink opacity-0 shadow-md backdrop-blur-md transition-all duration-200 -translate-x-1.5 group-hover:translate-x-0 group-hover:opacity-100">
-                Spatial 3D
+                3D Spatial
               </span>
             </button>
             <button
@@ -143,31 +143,31 @@ export function SpatialNav({
 
           {/* Chapter Navigation Bubbles */}
           <nav aria-label="Section navigation" className="flex flex-col items-center gap-1.5">
-            {CHAPTERS.map((ch) => {
-              const Icon = ch.icon;
-              const active = activeChapter === ch.id;
-              return (
-                <a
-                  key={ch.id}
-                  href={`#${ch.id}`}
-                  aria-label={`${ch.code} ${ch.label}`}
-                  className={cn(
-                    'group relative flex h-9 w-9 items-center justify-center rounded-full border',
-                    BUBBLE_SPRING,
-                    active
-                      ? 'scale-105 border-ink/15 bg-accent text-[#191B1A] shadow-[0_6px_20px_rgba(199,243,107,0.45)]'
-                      : 'border-transparent bg-surface/80 text-muted hover:scale-110 hover:border-line hover:bg-surface hover:text-ink',
-                  )}
-                >
-                  <Icon size={15} />
-                  <span className="pointer-events-none absolute left-full ml-3 flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-bg/95 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink opacity-0 shadow-md backdrop-blur-md transition-all duration-200 -translate-x-1.5 group-hover:translate-x-0 group-hover:opacity-100">
-                    <span className="text-cobalt">{ch.code}</span>
-                    <span>{ch.label}</span>
-                  </span>
-                </a>
-              );
-            })}
-          </nav>
+                {CHAPTERS.map((ch) => {
+                  const Icon = ch.icon;
+                  const active = activeChapter === ch.id;
+                  return (
+                    <a
+                      key={ch.id}
+                      href={`#${ch.id}`}
+                      aria-label={`${ch.code} ${ch.label}`}
+                      className={cn(
+                        'group relative flex h-9 w-9 items-center justify-center rounded-full border',
+                        BUBBLE_SPRING,
+                        active
+                          ? 'scale-105 border-ink/15 bg-accent text-[#191B1A] shadow-[0_6px_20px_rgba(199,243,107,0.45)]'
+                          : 'border-transparent bg-surface/80 text-muted hover:scale-110 hover:border-line hover:bg-surface hover:text-ink',
+                      )}
+                    >
+                      <Icon size={15} />
+                      <span className="pointer-events-none absolute left-full ml-3 flex items-center gap-2 whitespace-nowrap rounded-full border border-line bg-bg/95 px-3 py-1 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-ink opacity-0 shadow-md backdrop-blur-md transition-all duration-200 -translate-x-1.5 group-hover:translate-x-0 group-hover:opacity-100">
+                        <span className="text-cobalt">{ch.code}</span>
+                        <span>{ch.label}</span>
+                      </span>
+                    </a>
+                  );
+                })}
+              </nav>
 
           <div className="h-px w-6 bg-line" aria-hidden />
 
@@ -250,26 +250,26 @@ export function SpatialNav({
                   </span>
                 </div>
 
-                {/* View Mode Toggle */}
-                <div className="mb-3 grid grid-cols-2 gap-1.5 rounded-full border border-white/10 bg-white/5 p-1">
+                {/* View Mode Toggle (2 modes) */}
+                <div className="mb-3 grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-white/5 p-1">
                   <button
                     type="button"
                     onClick={() => onModeChange('spatial')}
                     className={cn(
-                      'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 font-mono text-[0.66rem] uppercase tracking-[0.12em] transition',
+                      'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] transition',
                       mode === 'spatial'
                         ? 'bg-[#c7f367] font-semibold text-[#191B1A]'
                         : 'text-white/70 hover:text-white',
                     )}
                   >
                     <Layers size={12} />
-                    <span>Spatial 3D</span>
+                    <span>3D</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => onModeChange('minimal')}
                     className={cn(
-                      'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 font-mono text-[0.66rem] uppercase tracking-[0.12em] transition',
+                      'inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2 font-mono text-[0.62rem] uppercase tracking-[0.1em] transition',
                       mode === 'minimal'
                         ? 'bg-[#c7f367] font-semibold text-[#191B1A]'
                         : 'text-white/70 hover:text-white',
