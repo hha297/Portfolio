@@ -6,16 +6,9 @@ import { SpatialNav, type ViewMode } from './components/spatial/SpatialNav';
 import { SpatialView } from './components/spatial/SpatialView';
 import { useActiveSection } from './hooks/useActiveSection';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
-import { pauseAllAudioPlayers } from './lib/audioPlayback';
 
 const SpatialStage3D = lazy(() =>
   import('./components/spatial/SpatialStage3D').then((m) => ({ default: m.SpatialStage3D })),
-);
-
-const InteractiveRoomView = lazy(() =>
-  import('./components/room/InteractiveRoomView').then((m) => ({
-    default: m.InteractiveRoomView,
-  })),
 );
 
 function getInitialTheme(): 'light' | 'dark' {
@@ -38,7 +31,6 @@ export default function App() {
   }, [theme]);
 
   const handleModeChange = useCallback((next: ViewMode) => {
-    pauseAllAudioPlayers();
     setMode(next);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
@@ -64,16 +56,14 @@ export default function App() {
         />
       </Suspense>
 
-      {mode !== 'room' && (
-        <SpatialNav
-          mode={mode}
-          onModeChange={handleModeChange}
-          theme={theme}
-          onThemeToggle={handleThemeToggle}
-          activeChapter={activeChapter}
-          scrollProgress={scrollProgress}
-        />
-      )}
+      <SpatialNav
+        mode={mode}
+        onModeChange={handleModeChange}
+        theme={theme}
+        onThemeToggle={handleThemeToggle}
+        activeChapter={activeChapter}
+        scrollProgress={scrollProgress}
+      />
 
       <main id="main">
         <AnimatePresence mode="wait" initial={false}>
@@ -87,32 +77,16 @@ export default function App() {
           >
             {mode === 'spatial' ? (
               <SpatialView onScrollProgress={setScrollProgress} />
-            ) : mode === 'minimal' ? (
-              <MinimalView />
             ) : (
-              <Suspense
-                fallback={
-                  <div className="flex h-[100dvh] w-full items-center justify-center bg-[#100e1c] font-mono text-xs uppercase tracking-[0.2em] text-[#c7f36b]">
-                    Loading Ha&apos;s Room...
-                  </div>
-                }
-              >
-                <InteractiveRoomView
-                  mode={mode}
-                  onModeChange={handleModeChange}
-                  active={mode === 'room'}
-                />
-              </Suspense>
+              <MinimalView />
             )}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      {mode !== 'room' && (
-        <div className="relative z-10 bg-bg">
-          <Footer theme={theme} />
-        </div>
-      )}
+      <div className="relative z-10 bg-bg">
+        <Footer theme={theme} />
+      </div>
     </div>
   );
 }
