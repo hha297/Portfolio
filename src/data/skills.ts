@@ -38,13 +38,13 @@ export const skills: SkillGroup[] = [
     id: 'databases',
     label: 'Database & Platforms',
     accent: '#F59E0B',
-    items: ['PostgreSQL', 'Neon', 'MySQL', 'MongoDB', 'Supabase', 'Firebase'],
+    items: ['PostgreSQL', 'PostGIS', 'Neon', 'MySQL', 'MongoDB', 'Supabase', 'Firebase'],
   },
   {
     id: 'devops',
     label: 'DevOps & Hosting',
     accent: '#FB7185',
-    items: ['Git', 'GitHub', 'GitLab', 'Docker', 'AWS', 'Vercel', 'Railway', 'Render', 'Cloudflare'],
+    items: ['Git', 'GitHub', 'GitHub Actions', 'GitLab', 'Docker', 'AWS', 'Vercel', 'Railway', 'Render', 'Cloudflare'],
   },
   {
     id: 'integrations',
@@ -57,6 +57,7 @@ export const skills: SkillGroup[] = [
       'OpenAI',
       'Mistral AI',
       'AssemblyAI',
+      'Mapbox GL',
       'Stream',
       'Sentry',
       'PostHog',

@@ -5,7 +5,7 @@ import { SectionHeading } from '../ui/SectionHeading';
 
 export function EducationSection() {
   return (
-    <section id="education" className="section-pad relative py-20 md:py-28">
+    <section id="education" className="section-pad relative py-14 md:py-24">
       <div className="container-shell grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
         <div>
           <SectionHeading

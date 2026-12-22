@@ -3,16 +3,20 @@ import { profile } from '../../data/profile';
 import { socials } from '../../data/socials';
 import { SocialIcon } from '../ui/SocialIcon';
 
-export function Footer() {
+type FooterProps = {
+  theme?: 'light' | 'dark';
+};
+
+export function Footer({ theme = 'light' }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="section-pad border-t border-line py-10">
+    <footer className="section-pad border-t border-line pt-10 pb-28 md:py-10">
       <div className="container-shell flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-center gap-4">
           <a href="#hero" aria-label={profile.wordmark} className="inline-flex items-center">
             <img
-              src={profile.logo}
+              src={theme === 'dark' ? profile.logo : profile.logoLight}
               alt=""
               className="h-9 w-auto object-contain sm:h-10"
               width={40}

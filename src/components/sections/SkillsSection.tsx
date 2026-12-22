@@ -24,7 +24,7 @@ const groupIcons: Record<string, LucideIcon> = {
 
 export function SkillsSection() {
   return (
-    <section id="skills" className="section-pad relative border-b border-line py-20 md:py-28">
+    <section id="skills" className="section-pad relative border-b border-line py-14 md:py-24">
       <div className="container-shell">
         <SectionHeading
           index="04"

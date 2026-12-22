@@ -11,13 +11,13 @@ export function ExperienceTimeline() {
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.12 }}
-      className="mt-14 divide-y divide-line border-t border-b border-line"
+      className="mt-10 divide-y divide-line border-t border-b border-line md:mt-12"
     >
-      {experience.map((item, index) => (
+      {experience.map((item) => (
         <motion.li
           key={item.id}
           variants={fadeUp}
-          className="grid gap-6 py-8 transition-colors hover:bg-surface/60 md:grid-cols-[18rem_1fr] md:gap-10 md:px-4 md:py-10"
+          className="grid gap-5 px-3 py-6 transition-colors hover:bg-surface/60 sm:px-4 md:grid-cols-[18rem_1fr] md:gap-10 md:py-9"
         >
           {/* Left editorial metadata rail — vertically centered with logo */}
           <div className="flex items-center gap-4 self-start">
@@ -55,7 +55,7 @@ export function ExperienceTimeline() {
                 {item.role}
               </h3>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-cobalt">
-                0{index + 1} · {item.period}
+                {item.period}
               </p>
             </div>
 

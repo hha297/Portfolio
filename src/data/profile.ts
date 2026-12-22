@@ -2,7 +2,8 @@ export const profile = {
   name: "Ha Dang",
   fullName: "Dang Hoang Ha",
   wordmark: "Ha Dang",
-  logo: "/logos/logo-transparent.png",
+  logo: "/logos/logo.png",
+  logoLight: "/logos/logo-accent.png",
   title: "Software Developer",
   subtitle: "Full-stack & Product-focused Engineer",
   location: "Helsinki, Finland",
@@ -18,6 +19,8 @@ export const profile = {
     "I enjoy designing and building products people can actually use — from the first product questions and UX decisions through implementation, launch, and the iteration that follows.",
     "Most of my work sits at the intersection of full-stack web, mobile apps, and backend systems: shaping data models, APIs, and interfaces so the whole product feels coherent instead of stitched together.",
     "I care less about collecting frameworks and more about shipping software that is clear to use, reliable under real conditions, and maintainable once the first version is live.",
+    "Across remote teams in Finland, Norway, Denmark, and Vietnam, I have worked closely with product designers, testers, and stakeholders — turning messy operational bottlenecks and early product ideas into dependable web and mobile software.",
+    "Beyond client and team work, I build and operate my own products end to end, covering schema design, row-level access control, payment webhooks, and AI-assisted workflows so everything from onboarding to billing holds up in production.",
   ],
   focus: [
     {
@@ -102,7 +105,7 @@ export const profile = {
       eminem: {
         name: "Eminem",
         copy: "I became an Eminem fan after discovering Rap God. What caught me was not the hype alone, but the craft underneath it — speed, syllable density, internal rhymes, and a delivery that makes the technical work feel inevitable. That first impression stuck, and I have kept coming back for the same reasons: precision, intensity, and writing that rewards close listening.",
-        image: "/about/eminem.webp",
+        image: "/about/eminem.jpg",
         alt: "Portrait of Eminem",
         favoriteLabel: "Favorite tracks",
         tracks: [
@@ -129,7 +132,7 @@ export const profile = {
       dsk: {
         name: "DSK",
         copy: "What stands out for me with DSK is the writing and the way he rides a beat — the wordplay, the pacing, and a flow that feels deliberate without sounding stiff. His tracks are the ones I put on when I want lyrics that actually say something and a delivery that carries them.",
-        image: "/about/dsk.jpg",
+        image: "/about/dsk.png",
         alt: "Portrait of DSK",
         favoriteLabel: "Favorite tracks",
         tracks: [

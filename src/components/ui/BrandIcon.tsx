@@ -89,17 +89,17 @@ const icons: Record<string, SimpleIcon> = {
 
 /** Prefer readable fills for brands that ship as black/near-black. */
 const fillOverrides: Record<string, string> = {
-  'Next.js': '#F5F5F7',
-  'shadcn/ui': '#F5F5F7',
-  Prisma: '#B7C0D1',
-  Expo: '#F5F5F7',
-  GitHub: '#F5F5F7',
-  Vercel: '#F5F5F7',
-  'AI SDK': '#F5F5F7',
-  PostHog: '#F5F5F7',
-  Express: '#F5F5F7',
-  Railway: '#F5F5F7',
-  Render: '#46E3B7',
+  'Next.js': 'var(--color-ink)',
+  'shadcn/ui': 'var(--color-ink)',
+  Prisma: '#6C7A93',
+  Expo: 'var(--color-ink)',
+  GitHub: 'var(--color-ink)',
+  Vercel: 'var(--color-ink)',
+  'AI SDK': 'var(--color-ink)',
+  PostHog: 'var(--color-ink)',
+  Express: 'var(--color-ink)',
+  Railway: 'var(--color-ink)',
+  Render: '#10B981',
 };
 
 /** Raster/SVG brand marks when simple-icons has no entry. */
@@ -141,7 +141,7 @@ function readableFill(hex: string) {
   const g = Number.parseInt(value.slice(2, 4), 16);
   const b = Number.parseInt(value.slice(4, 6), 16);
   const luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  return luminance < 0.28 ? '#F5F5F7' : `#${value}`;
+  return luminance < 0.28 ? 'var(--color-ink)' : `#${value}`;
 }
 
 type BrandIconProps = {

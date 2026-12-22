@@ -1,9 +1,11 @@
+import { AnimatePresence, motion } from 'framer-motion';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
 import { MinimalView } from './components/spatial/MinimalView';
 import { SpatialNav, type ViewMode } from './components/spatial/SpatialNav';
 import { SpatialView } from './components/spatial/SpatialView';
 import { useActiveSection } from './hooks/useActiveSection';
+import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 
 const SpatialStage3D = lazy(() =>
   import('./components/spatial/SpatialStage3D').then((m) => ({ default: m.SpatialStage3D })),
@@ -20,7 +22,8 @@ export default function App() {
   const [mode, setMode] = useState<ViewMode>('spatial');
   const [theme, setTheme] = useState<'light' | 'dark'>(getInitialTheme);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const activeChapter = useActiveSection();
+  const activeChapter = useActiveSection(mode);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -63,15 +66,26 @@ export default function App() {
       />
 
       <main id="main">
-        {mode === 'spatial' ? (
-          <SpatialView onScrollProgress={setScrollProgress} />
-        ) : (
-          <MinimalView />
-        )}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={mode}
+            initial={reducedMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0 }}
+            transition={reducedMotion ? { duration: 0 } : { duration: 0.2, ease: 'easeOut' }}
+            className="relative w-full"
+          >
+            {mode === 'spatial' ? (
+              <SpatialView onScrollProgress={setScrollProgress} />
+            ) : (
+              <MinimalView />
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <div className="relative z-10 bg-bg">
-        <Footer />
+        <Footer theme={theme} />
       </div>
     </div>
   );

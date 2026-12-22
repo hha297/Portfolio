@@ -69,15 +69,15 @@ export function SpatialView({ onScrollProgress }: SpatialViewProps) {
       {/* Chapter 00: Origin Hero — Left-aligned typography leaving right space for 3D Origin Monolith */}
       <section
         id="hero"
-        className="section-pad relative flex min-h-[100svh] items-center pt-24 pb-16 md:pt-28"
+        className="section-pad relative flex min-h-[100svh] items-center pt-10 pb-20 md:pt-14"
       >
         <div className="container-shell">
           <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
             <div className="rounded-3xl border border-line/90 bg-bg/82 p-6 backdrop-blur-md shadow-[0_24px_70px_rgba(25,27,26,0.06)] sm:p-9 lg:p-11">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/80 pb-4">
-                <div className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-ink">
-                  <span className="h-2 w-2 rounded-full bg-accent ring-1 ring-ink/30" aria-hidden />
-                  {profile.availability}
+                <div className="inline-flex items-start gap-2 rounded-xl border border-line bg-surface px-3 py-1.5 font-mono text-[0.64rem] leading-snug uppercase tracking-[0.14em] text-ink sm:items-center sm:rounded-full sm:text-[0.66rem] sm:tracking-[0.16em]">
+                  <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent ring-1 ring-ink/30 sm:mt-0" aria-hidden />
+                  <span>{profile.availability}</span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] uppercase tracking-[0.16em] text-muted">
                   <MapPin size={12} className="text-cobalt" />
@@ -118,36 +118,34 @@ export function SpatialView({ onScrollProgress }: SpatialViewProps) {
                 {profile.summary}
               </p>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <MagneticButton className="w-full sm:w-auto">
                   <Button
                     href="#projects"
                     variant="accent"
                     icon={<ArrowDownRight size={16} />}
-                    className="w-full justify-center sm:w-auto"
+                    className="w-full justify-center whitespace-nowrap sm:w-auto"
                   >
                     Explore projects
                   </Button>
                 </MagneticButton>
-                <div className="grid grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:gap-3">
-                  <Button
-                    href="#contact"
-                    variant="primary"
-                    icon={<ArrowUpRight size={16} />}
-                    className="w-full justify-center px-4 sm:w-auto sm:px-5"
-                  >
-                    Get in touch
-                  </Button>
-                  <Button
-                    href={profile.resume}
-                    download="Ha-Dang-Resume.pdf"
-                    variant="secondary"
-                    icon={<Download size={16} />}
-                    className="w-full justify-center px-4 sm:w-auto sm:px-5"
-                  >
-                    {profile.resumeLabel}
-                  </Button>
-                </div>
+                <Button
+                  href="#contact"
+                  variant="primary"
+                  icon={<ArrowUpRight size={16} />}
+                  className="flex-1 justify-center whitespace-nowrap px-4 sm:flex-none sm:px-5"
+                >
+                  Get in touch
+                </Button>
+                <Button
+                  href={profile.resume}
+                  download="Ha-Dang-Resume.pdf"
+                  variant="secondary"
+                  icon={<Download size={16} />}
+                  className="flex-1 justify-center whitespace-nowrap px-4 sm:flex-none sm:px-5"
+                >
+                  {profile.resumeLabel}
+                </Button>
               </div>
 
               <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-line/80 pt-5">
@@ -185,24 +183,24 @@ export function SpatialView({ onScrollProgress }: SpatialViewProps) {
       </section>
 
       {/* Spatial Chapters floating over the 3D stage */}
-      <div data-spatial-reveal className="bg-bg/78 backdrop-blur-md">
+      <div data-spatial-reveal className="bg-bg/68 backdrop-blur-sm">
         <AboutSection />
       </div>
 
-      <div data-spatial-reveal className="bg-bg/72 backdrop-blur-sm">
+      <div data-spatial-reveal className="bg-bg/62 backdrop-blur-sm">
         <ExperienceSection />
       </div>
 
-      <div data-spatial-reveal className="bg-bg/80 backdrop-blur-md">
+      <div data-spatial-reveal className="bg-bg/68 backdrop-blur-sm">
         <ProjectsSection />
       </div>
 
-      <div data-spatial-reveal className="bg-bg/75 backdrop-blur-sm">
+      <div data-spatial-reveal className="bg-bg/65 backdrop-blur-sm">
         <SkillsSection />
         <EducationSection />
       </div>
 
-      <div data-spatial-reveal className="bg-bg/88 backdrop-blur-md">
+      <div data-spatial-reveal className="bg-bg/80 backdrop-blur-md">
         <ContactSection />
       </div>
     </div>

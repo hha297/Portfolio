@@ -83,7 +83,7 @@
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-ink);
+    color: #191b1a;
   }
 
   a {
@@ -133,6 +133,12 @@
 
   .section-pad {
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  @media (min-width: 768px) {
+    .section-pad {
+      padding-left: max(5.5rem, 4vw);
+    }
   }
 
   .container-shell {

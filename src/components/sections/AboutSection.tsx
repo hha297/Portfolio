@@ -13,7 +13,7 @@ import { pauseAllAudioPlayers } from '../../lib/audioPlayback';
 import { fadeUp, stagger } from '../../lib/motion';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { SectionHeading } from '../ui/SectionHeading';
-import { TrackPlayer } from '../ui/TrackPlayer';
+import { PlaylistPlayer } from '../ui/PlaylistPlayer';
 
 type AboutTab = 'professional' | 'personal';
 
@@ -64,20 +64,19 @@ export function AboutSection() {
   };
 
   return (
-    <section id="about" className="section-pad relative border-b border-line py-20 md:py-28">
+    <section id="about" className="section-pad relative border-b border-line py-14 md:py-24">
       <div className="container-shell">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <SectionHeading
             index="01"
             eyebrow="About"
             title="Two sides of the same builder."
-            description={`${profile.fullName} · ${profile.subtitle}`}
           />
 
           <div
             role="tablist"
             aria-label="About perspectives"
-            className="relative inline-flex w-full max-w-xs self-start rounded-full border border-line bg-surface p-1 sm:w-auto lg:self-end"
+            className="relative inline-flex w-full max-w-xs self-start rounded-full border border-line bg-surface p-1 sm:w-auto lg:mb-1 lg:self-end"
           >
             {TABS.map((item, index) => {
               const selected = tab === item.id;
@@ -117,7 +116,7 @@ export function AboutSection() {
           </div>
         </div>
 
-        <div className="mt-12">
+        <div className="mt-7 md:mt-8">
           <div className="relative min-h-[26rem]">
             {/* Keep both panels mounted so audio players retain seek position across tab switches. */}
             <div
@@ -189,9 +188,9 @@ function ProfessionalPanel() {
         </div>
 
         <motion.div variants={fadeUp} className="pt-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs text-ink">
-            <span className="h-2 w-2 rounded-full bg-accent ring-1 ring-ink/30" aria-hidden />
-            Currently {profile.availability.toLowerCase()}.
+          <span className="inline-flex items-start gap-2 rounded-xl border border-line bg-surface px-3.5 py-2 font-mono text-xs leading-snug text-ink sm:items-center sm:rounded-full sm:py-1.5">
+            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent ring-1 ring-ink/30 sm:mt-0" aria-hidden />
+            <span>Currently {profile.availability.toLowerCase()}.</span>
           </span>
         </motion.div>
       </div>
@@ -518,16 +517,11 @@ function MusicStory({
             {favoriteLabel}
           </p>
           <div className="space-y-2.5">
-            {tracks.map((track) => (
-              <TrackPlayer
-                key={track.id}
-                id={track.id}
-                src={track.src}
-                title={track.title}
-                artist={track.artist}
-                accent="#5658D8"
-              />
-            ))}
+            <PlaylistPlayer
+              id={`playlist-${name.toLowerCase()}`}
+              tracks={tracks}
+              accent="#5658D8"
+            />
           </div>
         </div>
       </div>

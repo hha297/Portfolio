@@ -9,6 +9,7 @@ export type FeaturedProject = {
   name: string;
   category: string;
   tagline: string;
+  highlight?: string;
   description: string;
   accent: string;
   accentSoft: string;
@@ -19,7 +20,7 @@ export type FeaturedProject = {
   facebook?: ProjectLink;
   stack: string[];
   features: string[];
-  screenshots: { src: string; alt: string; label: string }[];
+  screenshots: { src: string; alt: string; label: string; portrait?: boolean }[];
 };
 
 export const projects: FeaturedProject[] = [
@@ -30,6 +31,7 @@ export const projects: FeaturedProject[] = [
     category: "Full-stack Developer / Founder",
     tagline:
       "A private language-learning workspace built around your own material.",
+    highlight: "~50 early users · Stripe subscriptions · Multi-format I/O",
     description:
       "Notoria is a language-learning platform organized around language-specific workspaces. Learners collect vocabulary, capture scraps, write theory notes, and practise with flashcards, quizzes, writing, listening, and speaking — connected in one product loop rather than scattered tools.",
     accent: "#9B7BFF",
@@ -101,6 +103,7 @@ export const projects: FeaturedProject[] = [
     category: "Full-stack Developer / Mobile Product Development",
     tagline:
       "Nutrition, workouts, and progress tracking in one mobile-first product.",
+    highlight: "Shipped to Google Play · Native Android widgets · Supabase RLS",
     description:
       "Trackwise is a nutrition and fitness application for logging meals, scanning barcodes, training from an exercise library, setting personal goals, and reviewing progress trends. It is built as an Expo/React Native app with a Supabase backend and companion web packages.",
     accent: "#00D95F",
@@ -150,26 +153,31 @@ export const projects: FeaturedProject[] = [
         src: "/projects/trackwise/food-log.jpg",
         alt: "Trackwise food log marketing visual",
         label: "Food log",
+        portrait: true,
       },
       {
         src: "/projects/trackwise/food-scan.jpg",
         alt: "Trackwise food barcode scanning flow",
         label: "Scan",
+        portrait: true,
       },
       {
         src: "/projects/trackwise/add-food.jpg",
         alt: "Trackwise add food visual",
         label: "Add food",
+        portrait: true,
       },
       {
         src: "/projects/trackwise/workout.jpg",
         alt: "Trackwise workout tracking visual",
         label: "Workout",
+        portrait: true,
       },
       {
         src: "/projects/trackwise/progres.jpg",
         alt: "Trackwise progress trends visual",
         label: "Progress",
+        portrait: true,
       },
     ],
   },
@@ -180,6 +188,7 @@ export const projects: FeaturedProject[] = [
     category: "Full-stack Developer / Web & Mobile",
     tagline:
       "An open-community location-discovery platform across web and mobile.",
+    highlight: "Web & Mobile shared codebase · PostGIS + Mapbox GL",
     description:
       "The Hidden Gems is an open-community location-discovery platform supporting public spot submissions, interactive map search, saved spots, and social feeds — backed by a shared codebase across web and mobile.",
     accent: "#5658D8",
